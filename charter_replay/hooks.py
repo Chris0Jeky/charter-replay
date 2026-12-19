@@ -148,9 +148,10 @@ def parse_hook_command(value: str) -> tuple[str, ...]:
     resolved = [str(head.resolve()) if path_shaped and head.exists() else argv[0]]
     for word in argv[1:]:
         path = Path(word)
-        if path.is_file():
+        if path.is_file() or (("/" in word or "\\" in word) and path.is_dir()):
             # The hook runs inside the replay workspace, so an argument naming
-            # an existing file relative to the caller is made absolute first.
+            # an existing file or path-shaped directory relative to the caller
+            # is made absolute first.
             resolved.append(str(path.resolve()))
         elif _looks_like_file(word):
             # A missing script makes most interpreters exit 2, which would be
