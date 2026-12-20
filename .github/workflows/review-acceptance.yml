@@ -11,7 +11,10 @@ permissions:
 jobs:
   browser:
     name: synthetic review browser checks
-    runs-on: ubuntu-latest
+    # Pinned: ubuntu-latest moved to 26.04, where Playwright 1.57.0 cannot
+    # install chromium ("does not support chromium on ubuntu26.04-x64").
+    # Unpin together with a Playwright upgrade that supports 26.04.
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
