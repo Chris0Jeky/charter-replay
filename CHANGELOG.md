@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- A hook command argument that names an existing directory by a relative path
+  (for example `./rules`) is made absolute before the hook runs in the replay
+  workspace, as file arguments already were.
+
 - The POSIX runner tolerates `PermissionError` from the group signal and
   retains bounded direct-child cleanup before classifying the hook outcome.
   An injected-EPERM regression covers the path after over-limit output.
