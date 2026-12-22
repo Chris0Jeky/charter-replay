@@ -272,7 +272,11 @@ def _emit(text: str) -> None:
         # Unsent bytes would be flushed again at exit and fail with status 120;
         # point stdout at the null device so shutdown is quiet and the code holds.
         try:
-            os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
+            fd = os.open(os.devnull, os.O_WRONLY)
+            try:
+                os.dup2(fd, sys.stdout.fileno())
+            finally:
+                os.close(fd)
         except (AttributeError, OSError, ValueError):
             pass
     except (AttributeError, LookupError, OSError, ValueError):
